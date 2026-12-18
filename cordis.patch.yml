@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-course-replay-notes
+      name: dsh-course-replay-notes
+      config: {}

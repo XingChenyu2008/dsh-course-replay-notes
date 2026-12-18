@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "回放提纲",
+    "description": "本地 OCR 分流与双模型协作：确认 PPT 画面后，文字模型清理汇总，视觉模型按需复核图表公式，按课程方案生成 Markdown 复习提纲。",
+    "detail": "docs/DETAIL.md"
+  }
+}

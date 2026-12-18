@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Replay outline",
+    "description": "Local OCR routing with two configurable DSH models: a text model cleans and summarises readable slides, a vision model reviews flagged charts and formulas, and course profiles produce Markdown revision notes.",
+    "detail": "docs/DETAIL.md"
+  }
+}

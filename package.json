@@ -1,0 +1,41 @@
+{
+  "name": "dsh-course-replay-notes",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "description": "本地 OCR 分流与双模型协作，把课程回放 PPT 提炼为可追溯的 Markdown 考前复习提纲。",
+  "license": "MIT",
+  "author": "XingChenyu2008",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "assets",
+    "data",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "dependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0",
+    "tesseract.js": "^7.0.0"
+  }
+}
