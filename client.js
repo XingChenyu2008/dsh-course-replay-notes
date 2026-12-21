@@ -123,6 +123,11 @@ window.__ModuleLoader__.load({
       'settings.profilesCount': '份',
       'settings.modelsTitle': '模型槽位',
       'settings.modelsHint': '模型清单来自 DSH；只影响本插件，不修改 DSH 的全局默认模型。',
+      'settings.modelsPanel': '模型与方案',
+      'common.expand': '展开',
+      'common.collapse': '收起',
+      'import.selectedLabel': '已选择',
+      'import.noneSelected': '尚未选择视频',
       'settings.navLabel': '回放提纲',
       'settings.movedHint': '工作区绑定、保存文件夹和默认 MP4 文件夹已移至 DSH「设置 → 回放提纲」。',
       'settings.pageIntro': '管理回放提纲的工作区绑定、笔记保存目录与默认视频来源。模型槽位和课程方案仍在回放提纲面板中管理。',
@@ -187,6 +192,7 @@ window.__ModuleLoader__.load({
       'confirm.lowBadge': '疑似无实质内容',
       'confirm.lowHint': '亮度与版面特征显示这可能是一段实拍或播放中的视频，并非清晰 PPT。默认不勾选；如确认有复习价值可手动保留。',
       'confirm.hybridHelp': '确认后才开始本地 OCR：文字较完整的页面把原始 OCR 输出直接交给文字整理模型，在最终汇总时统一纠错、去重与提炼，不设单独的 OCR 去重调用；文字过少、公式符号较多或 OCR 置信度偏低的页面，才由图表公式复核模型回看原图。',
+      'confirm.rulesToggle': '生成规则',
       'confirm.matchedProfile': '已匹配课程方案',
       'confirm.noProfile': '未匹配专属方案 · 将使用默认提示词',
       'confirm.target': '预计保存到',
@@ -348,6 +354,11 @@ window.__ModuleLoader__.load({
       'settings.profilesCount': 'saved',
       'settings.modelsTitle': 'Model slots',
       'settings.modelsHint': 'Models come from DSH. These choices affect this plugin only, not DSH’s global default.',
+      'settings.modelsPanel': 'Models & profiles',
+      'common.expand': 'Expand',
+      'common.collapse': 'Collapse',
+      'import.selectedLabel': 'Selected',
+      'import.noneSelected': 'No video selected yet',
       'settings.navLabel': 'Replay outline',
       'settings.movedHint': 'Workspace binding, save folder and the default MP4 folder have moved to DSH Settings → Replay outline.',
       'settings.pageIntro': 'Manage workspace binding, note destination and the default video source for Replay outline. Model slots and course profiles remain in the Replay outline panel.',
@@ -412,6 +423,7 @@ window.__ModuleLoader__.load({
       'confirm.lowBadge': 'Likely non-slide',
       'confirm.lowHint': 'Tone and layout suggest a camera view or playing video rather than a clear slide. It is unchecked by default; keep it manually if it is useful.',
       'confirm.hybridHelp': 'Local OCR runs only after confirmation. Raw OCR from readable text slides goes directly to the text model, which cleans, deduplicates and outlines in one final pass; sparse, formula-heavy or low-confidence slides go to the vision model first.',
+      'confirm.rulesToggle': 'Generation rules',
       'confirm.matchedProfile': 'Matched course profile',
       'confirm.noProfile': 'No profile matched · default prompt will be used',
       'confirm.target': 'Planned destination',
@@ -461,11 +473,11 @@ window.__ModuleLoader__.load({
     const CSS = `
 .crn-root,.crn-root *{box-sizing:border-box}
 .crn-root{height:100%;overflow-y:auto;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-family:inherit;-webkit-font-smoothing:antialiased}
-.crn-shell{width:min(1120px,100%);margin:0 auto;padding:34px 38px 80px}
-.crn-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px}
+.crn-shell{width:min(1220px,100%);margin:0 auto;padding:28px 32px 72px}
+.crn-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:20px}
 .crn-brand{display:flex;align-items:center;gap:15px;min-width:0}
-.crn-mark{width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,var(--dsw-alias-bg-base));border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,var(--dsw-alias-border-l1))}
-.crn-title{margin:0;font-size:26px;line-height:1.25;font-weight:680;letter-spacing:.01em}
+.crn-mark{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:13px;color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,var(--dsw-alias-bg-base));border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,var(--dsw-alias-border-l1))}
+.crn-title{margin:0;font-size:24px;line-height:1.25;font-weight:680;letter-spacing:.01em}
 .crn-subtitle{margin:6px 0 0;color:var(--dsw-alias-label-secondary);font-size:13.5px;line-height:1.55}
 .crn-head-tags{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:5px}
 .crn-pill{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:3px 10px;border-radius:999px;font-size:12px;line-height:1.35;white-space:nowrap;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);max-width:230px;overflow:hidden;text-overflow:ellipsis}
@@ -500,13 +512,13 @@ window.__ModuleLoader__.load({
 .crn-banner-success{color:var(--dsw-alias-state-success-primary);background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 8%,var(--dsw-alias-bg-base));border:1px solid color-mix(in srgb,var(--dsw-alias-state-success-primary) 23%,var(--dsw-alias-border-l1))}
 .crn-banner-warn{color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 8%,var(--dsw-alias-bg-base));border:1px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary) 23%,var(--dsw-alias-border-l1))}
 .crn-card{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:16px;overflow:hidden}
-.crn-import{padding:34px 34px 30px;position:relative}
+.crn-import{padding:24px 26px 22px;position:relative}
 .crn-import-head{display:flex;align-items:flex-start;gap:18px}
-.crn-import-icon{flex:0 0 auto;width:54px;height:54px;display:grid;place-items:center;border-radius:15px;color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--dsw-alias-bg-base));border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1))}
+.crn-import-icon{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;border-radius:13px;color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--dsw-alias-bg-base));border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1))}
 .crn-h2{margin:0;font-size:20px;line-height:1.4;font-weight:650;letter-spacing:.005em}
 .crn-muted{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--dsw-alias-label-secondary)}
-.crn-import-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:23px}
-.crn-path-form{display:flex;align-items:center;gap:8px;margin-top:12px;max-width:670px}
+.crn-import-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:18px}
+.crn-path-form{display:flex;align-items:center;gap:8px;flex:1 1 320px;min-width:0}
 .crn-path-form .crn-input{flex:1;min-height:34px;font-size:12.5px;padding:6px 10px}
 .crn-path-or{flex:0 0 auto;color:var(--dsw-alias-label-secondary);font-size:12px;white-space:nowrap}
 .crn-import-tip{margin-top:19px;padding-top:17px;border-top:1px solid var(--dsw-alias-border-l1);display:flex;flex-direction:column;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12.5px;line-height:1.65}
@@ -517,11 +529,11 @@ window.__ModuleLoader__.load({
 .crn-scan-dir{font-size:12px;color:var(--dsw-alias-label-secondary);min-width:0;overflow-wrap:anywhere;line-height:1.5}
 .crn-scan-dir strong{color:var(--dsw-alias-label-primary);font-weight:560;margin-right:7px}
 .crn-scan-count{flex:0 0 auto;font-size:12px;color:var(--dsw-alias-brand-primary);font-weight:600}
-.crn-file-list{max-height:272px;overflow-y:auto;padding:6px}
-.crn-file-row{display:flex;align-items:center;gap:11px;width:100%;padding:10px 10px;border-radius:9px;border:1px solid transparent;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.crn-file-list{max-height:292px;overflow-y:auto;padding:6px}
+.crn-file-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;border:1px solid transparent;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .crn-file-row:hover{background:var(--dsw-alias-bg-layer-2)}
 .crn-file-row[aria-pressed="true"]{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-base));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 32%,var(--dsw-alias-border-l1))}
-.crn-file-icon{width:34px;height:34px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary)}
+.crn-file-icon{width:30px;height:30px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary)}
 .crn-file-row[aria-pressed="true"] .crn-file-icon{color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,var(--dsw-alias-bg-base))}
 .crn-file-copy{min-width:0;flex:1}
 .crn-file-name{display:block;font-size:13.5px;font-weight:560;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -532,16 +544,18 @@ window.__ModuleLoader__.load({
 .crn-empty strong{display:block;color:var(--dsw-alias-label-primary);font-weight:600;font-size:14px;margin-bottom:3px}
 .crn-scan-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:13px 15px;border-top:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1)}
 .crn-scan-foot .crn-muted{margin:0;font-size:12px;line-height:1.55}
-.crn-history{margin-top:28px}
+.crn-scan-picked{margin:0;min-width:0;font-size:12px;line-height:1.55;color:var(--dsw-alias-label-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crn-scan-picked strong{margin-right:7px;color:var(--dsw-alias-label-primary);font-weight:560}
+.crn-scan-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-left:auto}
+.crn-history{padding:14px 15px 13px}
 .crn-section-head{display:flex;align-items:center;gap:8px;margin:0 0 10px 2px;font-size:13px;font-weight:620;color:var(--dsw-alias-label-secondary)}
-.crn-history-list{display:flex;flex-direction:column;gap:7px}
-.crn-history-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--dsw-alias-border-l1);border-radius:11px;padding:11px 13px;cursor:pointer;transition:background .15s,border-color .15s}
+.crn-history-list{display:flex;flex-direction:column;gap:6px;max-height:380px;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.crn-history-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:9px 11px;cursor:pointer;transition:background .15s,border-color .15s}
 .crn-history-row:hover{background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l2)}
-.crn-history-icon{width:32px;height:32px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2)}
+.crn-history-row:focus-visible{outline-offset:-3px}
 .crn-history-copy{flex:1;min-width:0}
 .crn-history-name{display:block;font-size:13px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crn-history-meta{display:block;margin-top:3px;font-size:11.5px;color:var(--dsw-alias-label-secondary);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crn-history-open{flex:0 0 auto;color:var(--dsw-alias-label-secondary);display:flex;align-items:center}
 .crn-job-head{margin-bottom:18px}
 .crn-back{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 6px 4px 0;margin-bottom:12px;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12.5px;font-weight:540;cursor:pointer;border-radius:6px}
 .crn-back:hover{color:var(--dsw-alias-label-primary)}
@@ -574,6 +588,16 @@ window.__ModuleLoader__.load({
 .crn-confirm-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:9px}
 .crn-confirm-count{color:var(--dsw-alias-brand-primary);font-weight:650}
 .crn-confirm-help{max-width:850px}
+.crn-confirm-rules{margin-top:2px}
+.crn-confirm-rules-summary{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:12.5px;font-weight:580;color:var(--dsw-alias-brand-primary)}
+.crn-confirm-rules-summary:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent)}
+.crn-confirm-rules-summary:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
+.crn-confirm-rules[open] .crn-confirm-rules-summary{margin-bottom:4px}
+.crn-confirm-rules .crn-confirm-help{margin:0}
+.crn-confirm-instructions{flex-basis:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding-left:23px}
+.crn-confirm-instructions-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.crn-confirm-instructions-text.is-open{display:block;-webkit-line-clamp:unset}
+.crn-confirm-match .crn-confirm-instructions .crn-link-btn{margin-left:0;padding:0 4px}
 .crn-link-btn{border:0;background:transparent;color:var(--dsw-alias-brand-primary);font:inherit;font-size:12.5px;font-weight:580;cursor:pointer;padding:4px 6px;border-radius:6px;white-space:nowrap}
 .crn-link-btn:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent)}
 .crn-link-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -595,9 +619,10 @@ window.__ModuleLoader__.load({
 .crn-field .crn-input{width:100%;min-height:38px;padding:8px 11px;font-size:13px}
 .crn-form-note{margin-top:9px;font-size:12px;color:var(--dsw-alias-label-secondary);line-height:1.65;overflow-wrap:anywhere}
 .crn-confirm-bar{position:sticky;top:8px;z-index:6;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin-top:18px;padding:10px 12px 10px 15px;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-layer-1);box-shadow:0 6px 20px color-mix(in srgb,var(--dsw-alias-label-primary) 10%,transparent)}
-.crn-confirm-save{font-size:12px;color:var(--dsw-alias-label-secondary);line-height:1.65;min-width:0;overflow-wrap:anywhere}
-.crn-confirm-save code{font:inherit;color:var(--dsw-alias-label-primary);font-weight:560}
-.crn-confirm-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.crn-confirm-save{flex:1 1 300px;font-size:12px;color:var(--dsw-alias-label-secondary);line-height:1.65;min-width:0;overflow-wrap:anywhere}
+.crn-confirm-save-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.crn-confirm-save code{font:inherit;color:var(--dsw-alias-label-primary);font-weight:560;min-width:0}
+.crn-confirm-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;flex-wrap:nowrap}
 .crn-error-card{padding:31px}
 .crn-error-head{display:flex;gap:15px;align-items:flex-start}
 .crn-error-icon{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;border-radius:12px;color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,var(--dsw-alias-bg-base))}
@@ -619,8 +644,6 @@ window.__ModuleLoader__.load({
 .crn-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:52px 24px;color:var(--dsw-alias-label-secondary);font-size:13px}
 .crn-center-card{padding:34px;text-align:center}
 .crn-center-card .crn-btn{margin-top:17px}
-.crn-control-panel{display:flex;flex-direction:column;gap:12px;padding:14px 16px;margin-bottom:18px;border-radius:14px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1)}
-.crn-control-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}
 .crn-control-label{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12px;font-weight:600;white-space:nowrap}
 .crn-select{font:inherit;font-size:12.5px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 26px 6px 9px;min-height:33px;max-width:100%;outline:none;cursor:pointer}
 .crn-select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
@@ -628,11 +651,7 @@ window.__ModuleLoader__.load({
 .crn-select-workspace{max-width:260px}
 .crn-select-model{max-width:280px;min-width:185px}
 .crn-select-effort{max-width:160px}
-.crn-control-panel .crn-input{width:180px;min-height:33px;padding:6px 9px;font-size:12.5px}
-.crn-control-note{color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.6;overflow-wrap:anywhere;min-width:0;flex:1}
-.crn-control-sep{width:1px;align-self:stretch;background:var(--dsw-alias-border-l1);margin:0 3px}
-.crn-models-row{align-items:flex-start;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1)}
-.crn-model-slot{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 260px;padding:10px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-base)}
+.crn-model-slot{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-base)}
 .crn-model-slot-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .crn-model-slot-title{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:620;color:var(--dsw-alias-label-primary)}
 .crn-model-slot-hint{font-size:11.5px;color:var(--dsw-alias-label-secondary);line-height:1.55}
@@ -697,11 +716,39 @@ window.__ModuleLoader__.load({
 .crn-settings-resolved code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:var(--dsw-alias-label-primary)}
 .crn-settings-page .crn-banner{margin-bottom:14px}
 @media (max-width:640px){.crn-settings-field-row{grid-template-columns:1fr}}
+.crn-home{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.crn-home-main{min-width:0}
+.crn-home-side{min-width:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:14px;max-height:calc(100dvh - 190px)}
+.crn-home-side>.crn-model-panel{flex:0 0 auto}
+.crn-home-side>.crn-history{flex:1 1 auto;min-height:170px;display:flex;flex-direction:column}
+.crn-home-side>.crn-history>.crn-section-head{flex:0 0 auto}
+.crn-home-side .crn-history-list{flex:1 1 auto;min-height:0;max-height:none}
+.crn-model-panel{padding:14px 15px 13px}
+.crn-model-panel-compact{margin-bottom:16px}
+.crn-model-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.crn-model-panel-title{margin:0;display:flex;align-items:center;gap:7px;min-width:0;font-size:13px;font-weight:640;color:var(--dsw-alias-label-primary)}
+.crn-model-panel-tools{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.crn-model-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin-top:12px}
+.crn-model-panel-compact .crn-model-slots{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.crn-model-summary{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+.crn-model-panel-compact .crn-model-summary{flex-direction:row;flex-wrap:wrap;gap:6px 22px}
+.crn-model-summary-item{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;line-height:1.5}
+.crn-model-summary-label{flex:0 0 auto;color:var(--dsw-alias-label-secondary)}
+.crn-model-summary-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-primary);font-weight:560}
+.crn-model-panel-foot{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.crn-model-panel-foot .crn-btn{width:100%}
+.crn-model-panel-note{display:flex;align-items:flex-start;gap:6px;margin:0;padding-top:11px;border-top:1px solid var(--dsw-alias-border-l1);font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
+.crn-model-panel-note svg{flex:0 0 auto;margin-top:2px}
+.crn-home-side .crn-model-controls{display:block}
+.crn-home-side .crn-select-model,.crn-home-side .crn-select-effort{display:block;width:100%;min-width:0;max-width:none}
+.crn-home-side .crn-select-effort{margin-top:7px}
+@media (max-width:1200px){.crn-home{grid-template-columns:minmax(0,1fr)}.crn-home-side{position:static;max-height:none}.crn-home-side .crn-model-controls{display:flex}.crn-home-side .crn-select-model,.crn-home-side .crn-select-effort{width:auto;max-width:100%}.crn-home-side .crn-select-effort{margin-top:0}}
 @keyframes crn-spin{to{transform:rotate(360deg)}}
 @keyframes crn-indeterminate{0%{left:-40%}100%{left:105%}}
 @media (prefers-reduced-motion:reduce){.crn-spinner{animation:none;border-color:var(--dsw-alias-border-l2);border-top-color:var(--dsw-alias-brand-primary)}.crn-progress-fill{transition:none}.crn-progress-fill.crn-indeterminate{animation:none;left:0;width:100%;opacity:.55}}
-@media (max-width:820px){.crn-shell{padding:24px 20px 64px}.crn-header{gap:12px}.crn-head-tags{display:none}.crn-import,.crn-confirm,.crn-progress,.crn-error-card{padding:22px}.crn-form-row{grid-template-columns:1fr}.crn-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.crn-result-head{padding:22px}.crn-path-box{margin:0 22px 20px;align-items:flex-start;flex-direction:column;gap:3px}.crn-preview-head{padding:11px 15px}.crn-markdown{padding:18px;font-size:12.5px}.crn-result-foot{padding:14px 20px}.crn-job-state{display:none}.crn-scan-foot{align-items:flex-start;flex-direction:column}.crn-header .crn-title{font-size:23px}}
-@media (max-width:720px){.crn-control-panel{padding:12px}.crn-control-sep{display:none}.crn-form-grid{grid-template-columns:1fr}.crn-profiles-panel{padding:18px}.crn-profile-row{align-items:flex-start;flex-direction:column}.crn-profile-actions{justify-content:flex-start}.crn-model-slot{flex-basis:100%}.crn-control-panel .crn-input{width:160px}}
+@media (max-width:820px){.crn-shell{padding:24px 20px 64px}.crn-header{gap:12px}.crn-head-tags{display:none}.crn-import,.crn-confirm,.crn-progress,.crn-error-card{padding:22px}.crn-form-row{grid-template-columns:1fr}.crn-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.crn-result-head{padding:22px}.crn-path-box{margin:0 22px 20px;align-items:flex-start;flex-direction:column;gap:3px}.crn-preview-head{padding:11px 15px}.crn-markdown{padding:18px;font-size:12.5px}.crn-result-foot{padding:14px 20px}.crn-job-state{display:none}.crn-scan-foot{align-items:flex-start;flex-direction:column}.crn-scan-actions{margin-left:0;justify-content:flex-start}.crn-confirm-bar{flex-wrap:wrap}.crn-confirm-actions{flex-wrap:wrap;margin-left:auto}.crn-header .crn-title{font-size:23px}}
+@media (max-width:820px){.crn-card.crn-confirm{padding:22px}}
+@media (max-width:720px){.crn-form-grid{grid-template-columns:1fr}.crn-profiles-panel{padding:18px}.crn-profile-row{align-items:flex-start;flex-direction:column}.crn-profile-actions{justify-content:flex-start}.crn-path-form{flex-basis:100%}.crn-path-or{display:none}}
 `
 
     function Icon({ name, size = 18, strokeWidth = 1.8 }) {
@@ -715,7 +762,6 @@ window.__ModuleLoader__.load({
         alert: ['M12 3.5l9.5 16.5h-19z', 'M12 9.3v5.2M12 17.3v.2'],
         info: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'M12 11v5M12 7.8v.2'],
         arrowLeft: ['M19 12H5M11 6l-6 6 6 6'],
-        arrowRight: ['M5 12h14M13 6l6 6-6 6'],
         copy: ['M9 8.5A2.5 2.5 0 0 1 11.5 6h6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-6A2.5 2.5 0 0 1 9 16.5z', 'M15 6V5.5A2.5 2.5 0 0 0 12.5 3h-6A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8'],
         clock: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'M12 7v5l3.2 2'],
         refresh: ['M20 7.5V3.5M20 3.5h-4M20 3.5l-3.2 3.2A8 8 0 1 0 20 13'],
@@ -725,7 +771,6 @@ window.__ModuleLoader__.load({
         save: ['M5 4h11l3 3v13H5z', 'M8 4v5h7V4M8 20v-6h8v6'],
         edit: ['M4 20h4l11-11-4-4L4 16z', 'M13.8 6.2l4 4'],
         plus: ['M12 5v14M5 12h14'],
-        chevronRight: ['M9 5l7 7-7 7'],
         refreshSmall: ['M20 5v5h-5M4 19v-5h5', 'M6.1 8.2A7 7 0 0 1 18.8 7L20 10M4 14l1.2 3A7 7 0 0 0 17.9 15.8'],
         book: ['M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z', 'M4 19a2.5 2.5 0 0 1 2.5-2.5H20', 'M8 7.5h8M8 11h5'],
       }
@@ -868,7 +913,7 @@ window.__ModuleLoader__.load({
           'div',
           { className: 'crn-model-slot-head' },
           h('span', { className: 'crn-model-slot-title' }, h(Icon, { name: slot === 'text' ? 'file' : 'slides', size: 14 }), title),
-          h('span', { className: `crn-dot ${ready ? 'crn-dot-ok' : 'crn-dot-error'}`, title: ready ? `${effective.provider} / ${effective.model}` : effective?.error || t('model.unavailable'), 'aria-label': ready ? `${effective.provider} / ${effective.model}` : t('model.unavailable') }),
+          h('span', { className: `crn-dot ${ready ? 'crn-dot-ok' : 'crn-dot-error'}`, role: 'img', 'aria-label': ready ? `${effective.provider} / ${effective.model}` : effective?.error || t('model.unavailable') }),
         ),
         h('span', { className: 'crn-model-slot-hint' }, hint),
         h(
@@ -900,23 +945,54 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function OutputBar({ t, state, pending, onSave, onOpenProfiles, profilesOpen }) {
+    function ModelPanel({ t, state, pending, onSave, compact, open, onToggle, onOpenProfiles, profilesOpen }) {
+      const groups = state.modelCatalog?.groups ?? []
+      const summaryItem = (slot) => {
+        const effective = state.models?.[slot] ?? null
+        const ready = Boolean(effective?.model && !effective?.error)
+        const label = slot === 'text' ? t('model.text') : t('model.vision')
+        const detail = ready ? `${effective.provider} / ${effective.model}` : effective?.error || t('model.unavailable')
+        const found = ready ? groups.flatMap((group) => group.models.map((model) => ({ ...model, provider: group.id }))).find((model) => model.provider === effective.provider && model.id === effective.model) : null
+        const value = ready ? found?.name || effective.model : t('model.unavailable')
+        return h(
+          'span',
+          { key: slot, className: 'crn-model-summary-item', title: detail },
+          h('span', { className: `crn-dot ${ready ? 'crn-dot-ok' : 'crn-dot-error'}`, 'aria-hidden': true }),
+          h('span', { className: 'crn-model-summary-label' }, label),
+          h('span', { className: 'crn-model-summary-value' }, value),
+        )
+      }
+      const profilesButton = h(
+        'button',
+        { type: 'button', className: 'crn-btn crn-btn-sm', onClick: onOpenProfiles, 'aria-expanded': Boolean(profilesOpen), title: t('profiles.title') },
+        h(Icon, { name: 'book', size: 15 }),
+        `${t('settings.profiles')}（${state.profiles.length}）`,
+      )
+      const toggleButton = h(
+        'button',
+        { type: 'button', className: 'crn-btn crn-btn-sm', onClick: onToggle, 'aria-expanded': Boolean(open), 'aria-controls': 'crn-model-body' },
+        open ? t('common.collapse') : t('common.expand'),
+      )
       return h(
-        'div',
-        { className: 'crn-control-panel' },
+        'section',
+        { className: `crn-card crn-model-panel${compact ? ' crn-model-panel-compact' : ''}`, 'aria-label': t('settings.modelsPanel') },
         h(
           'div',
-          { className: 'crn-control-row crn-models-row', style: { borderTop: 0, paddingTop: 0 } },
-          h(ModelSlot, { t, slot: 'text', state, pending, onSave }),
-          h(ModelSlot, { t, slot: 'vision', state, pending, onSave }),
-          h(
-            'button',
-            { type: 'button', className: 'crn-btn crn-btn-sm', onClick: onOpenProfiles, 'aria-expanded': Boolean(profilesOpen), title: t('settings.modelsHint') },
-            h(Icon, { name: 'book', size: 15 }),
-            `${t('settings.profiles')}（${state.profiles.length}）`,
-          ),
+          { className: 'crn-model-panel-head' },
+          h('h2', { className: 'crn-model-panel-title' }, h(Icon, { name: 'sparkle', size: 15 }), t('settings.modelsPanel')),
+          h('div', { className: 'crn-model-panel-tools' }, compact ? profilesButton : null, toggleButton),
         ),
-        h('div', { className: 'crn-control-row' }, h('span', { className: 'crn-control-note', style: { display: 'inline-flex', alignItems: 'center', gap: 6 } }, h(Icon, { name: 'info', size: 13 }), t('settings.movedHint'))),
+        open
+          ? h('div', { className: 'crn-model-slots', id: 'crn-model-body' }, h(ModelSlot, { t, slot: 'text', state, pending, onSave }), h(ModelSlot, { t, slot: 'vision', state, pending, onSave }))
+          : h('div', { className: 'crn-model-summary', id: 'crn-model-body' }, summaryItem('text'), summaryItem('vision')),
+        compact
+          ? null
+          : h(
+              'div',
+              { className: 'crn-model-panel-foot' },
+              profilesButton,
+              h('p', { className: 'crn-model-panel-note' }, h(Icon, { name: 'info', size: 13 }), t('settings.movedHint')),
+            ),
       )
     }
 
@@ -1103,7 +1179,7 @@ window.__ModuleLoader__.load({
       if (!jobs?.length) return null
       return h(
         'section',
-        { className: 'crn-history', 'aria-label': t('history.title') },
+        { className: 'crn-card crn-history', 'aria-label': t('history.title') },
         h('h2', { className: 'crn-section-head' }, h(Icon, { name: 'clock', size: 15 }), t('history.title'), h('span', { className: 'crn-pill', style: { marginLeft: 2 } }, String(jobs.length))),
         h(
           'div',
@@ -1112,30 +1188,34 @@ window.__ModuleLoader__.load({
             h(
               'button',
               { key: job.id, type: 'button', className: 'crn-history-row', onClick: () => onSelect(job.id) },
-              h('span', { className: 'crn-history-icon' }, h(Icon, { name: 'video', size: 17 })),
               h(
                 'span',
                 { className: 'crn-history-copy' },
-                h('span', { className: 'crn-history-name' }, job.video?.name || job.id),
+                h('span', { className: 'crn-history-name', title: job.video?.name || job.id }, job.video?.name || job.id),
                 h(
                   'span',
-                  { className: 'crn-history-meta' },
+                  {
+                    className: 'crn-history-meta',
+                    title: [
+                      formatDate(job.createdAt),
+                      job.slideCount ? `${job.slideCount} ${t('history.slides')}` : '',
+                      job.video?.durationSeconds ? formatDuration(job.video.durationSeconds) : '',
+                    ].filter(Boolean).join(' · '),
+                  },
                   [
                     formatDate(job.createdAt),
-                    job.video?.durationSeconds ? formatDuration(job.video.durationSeconds) : '',
                     job.slideCount ? `${job.slideCount} ${t('history.slides')}` : '',
                   ].filter(Boolean).join(' · '),
                 ),
               ),
               h('span', { className: `crn-pill crn-pill-${statusTone(job.status)}` }, t(`status.${job.status}`)),
-              h('span', { className: 'crn-history-open', 'aria-hidden': true }, h(Icon, { name: 'chevronRight', size: 17 })),
             ),
           ),
         ),
       )
     }
 
-    function ImportView({ t, state, pickDirectory, onStart, onSelectJob, pending, onSaveSettings }) {
+    function ImportView({ t, state, pickDirectory, onStart, pending, onSaveSettings }) {
       const [scanning, setScanning] = useState(false)
       const [scan, setScan] = useState(null)
       const [chosen, setChosen] = useState('')
@@ -1146,6 +1226,7 @@ window.__ModuleLoader__.load({
       const starting = startingManual || startingAuto
       const selectableProfiles = (state.profiles ?? []).filter((profile) => profile.enabled !== false)
       const selectedProfile = selectableProfiles.find((profile) => profile.id === state.settings.lastCourseId) || selectableProfiles[0] || null
+      const chosenFile = scan?.files?.find((file) => file.path === chosen) || null
 
       const scanFolder = async (directory) => {
         setLocalError('')
@@ -1185,11 +1266,8 @@ window.__ModuleLoader__.load({
       }, [defaultVideoFolder])
 
       return h(
-        React.Fragment,
-        null,
-        h(
-          'section',
-          { className: 'crn-card crn-import', 'aria-labelledby': 'crn-import-title' },
+        'section',
+        { className: 'crn-card crn-import', 'aria-labelledby': 'crn-import-title' },
           h(
             'div',
             { className: 'crn-import-head' },
@@ -1225,17 +1303,17 @@ window.__ModuleLoader__.load({
             { className: 'crn-import-actions' },
             h(
               'button',
-              { type: 'button', className: 'crn-btn crn-btn-primary crn-btn-lg', onClick: chooseFolder, disabled: scanning || starting || pending === 'settings' },
-              scanning ? h('span', { className: 'crn-spinner crn-spinner-sm', 'aria-hidden': true }) : h(Icon, { name: 'folder', size: 18 }),
+              { type: 'button', className: `crn-btn${scan ? '' : ' crn-btn-primary'}`, onClick: chooseFolder, disabled: scanning || starting || pending === 'settings' },
+              scanning ? h('span', { className: 'crn-spinner crn-spinner-sm', 'aria-hidden': true }) : h(Icon, { name: 'folder', size: 16 }),
               scanning ? t('import.choosing') : scan ? t('import.rescan') : t('import.choose'),
             ),
-          ),
-          h(
-            'form',
-            { className: 'crn-path-form', onSubmit: (event) => { event.preventDefault(); if (folderPath.trim() && !scanning && !starting) scanFolder(folderPath.trim()) } },
-            h('span', { className: 'crn-path-or' }, t('import.orPath')),
-            h('input', { className: 'crn-input', value: folderPath, onChange: (event) => setFolderPath(event.target.value), placeholder: t('import.pathPlaceholder'), 'aria-label': t('import.pathPlaceholder'), spellCheck: false, autoComplete: 'off', disabled: scanning || starting }),
-            h('button', { type: 'submit', className: 'crn-btn crn-btn-sm', disabled: !folderPath.trim() || scanning || starting }, scanning ? t('import.scanning') : t('import.readPath')),
+            h(
+              'form',
+              { className: 'crn-path-form', onSubmit: (event) => { event.preventDefault(); if (folderPath.trim() && !scanning && !starting) scanFolder(folderPath.trim()) } },
+              h('span', { className: 'crn-path-or' }, t('import.orPath')),
+              h('input', { className: 'crn-input', value: folderPath, onChange: (event) => setFolderPath(event.target.value), placeholder: t('import.pathPlaceholder'), 'aria-label': t('import.pathPlaceholder'), spellCheck: false, autoComplete: 'off', disabled: scanning || starting }),
+              h('button', { type: 'submit', className: 'crn-btn crn-btn-sm', disabled: !folderPath.trim() || scanning || starting }, scanning ? t('import.scanning') : t('import.readPath')),
+            ),
           ),
           scan
             ? h(
@@ -1268,19 +1346,23 @@ window.__ModuleLoader__.load({
                       h(
                         'div',
                         { className: 'crn-scan-foot' },
-                        h('p', { className: 'crn-muted' }, t('import.privacy')),
+                        h('p', { className: 'crn-scan-picked', title: chosenFile ? chosenFile.name : undefined }, chosenFile ? [h('strong', { key: 'label' }, t('import.selectedLabel')), chosenFile.name] : t('import.noneSelected')),
                         h(
-                          'button',
-                          { type: 'button', className: `crn-btn ${selectedProfile?.oneClickReady ? '' : 'crn-btn-primary'}`, disabled: !chosen || Boolean(pending), onClick: () => chosen && onStart(chosen) },
-                          startingManual ? h('span', { className: 'crn-spinner crn-spinner-sm', 'aria-hidden': true }) : h(Icon, { name: 'slides', size: 16 }),
-                          startingManual ? t('import.starting') : selectedProfile?.oneClickReady ? t('oneclick.manual') : t('import.start'),
+                          'div',
+                          { className: 'crn-scan-actions' },
+                          h(
+                            'button',
+                            { type: 'button', className: `crn-btn ${selectedProfile?.oneClickReady ? '' : 'crn-btn-primary'}`, disabled: !chosen || Boolean(pending), onClick: () => chosen && onStart(chosen) },
+                            startingManual ? h('span', { className: 'crn-spinner crn-spinner-sm', 'aria-hidden': true }) : h(Icon, { name: 'slides', size: 16 }),
+                            startingManual ? t('import.starting') : selectedProfile?.oneClickReady ? t('oneclick.manual') : t('import.start'),
+                          ),
+                          selectedProfile?.oneClickReady ? h(
+                            'button',
+                            { type: 'button', className: 'crn-btn crn-btn-primary', disabled: !chosen || Boolean(pending), onClick: () => chosen && onStart(chosen, { auto: true, courseProfileId: selectedProfile.id }) },
+                            startingAuto ? h('span', { className: 'crn-spinner crn-spinner-sm', 'aria-hidden': true }) : h(Icon, { name: 'sparkle', size: 16 }),
+                            startingAuto ? t('oneclick.starting') : t('oneclick.button'),
+                          ) : null,
                         ),
-                        selectedProfile?.oneClickReady ? h(
-                          'button',
-                          { type: 'button', className: 'crn-btn crn-btn-primary crn-btn-lg', disabled: !chosen || Boolean(pending), onClick: () => chosen && onStart(chosen, { auto: true, courseProfileId: selectedProfile.id }) },
-                          startingAuto ? h('span', { className: 'crn-spinner crn-spinner-sm', 'aria-hidden': true }) : h(Icon, { name: 'sparkle', size: 17 }),
-                          startingAuto ? t('oneclick.starting') : t('oneclick.button'),
-                        ) : null,
                       ),
                     ),
               )
@@ -1292,8 +1374,6 @@ window.__ModuleLoader__.load({
             h('span', { className: 'crn-tip-line' }, h(Icon, { name: 'folder', size: 14 }), t('import.defaultFolderHint')),
             h('span', { className: 'crn-tip-line' }, h(Icon, { name: 'info', size: 14 }), t('import.catTip')),
           ),
-        ),
-        h(History, { t, jobs: state.jobs, onSelect: onSelectJob }),
       )
     }
 
@@ -1351,6 +1431,7 @@ window.__ModuleLoader__.load({
       const [selected, setSelected] = useState(() => new Set(job.selection ?? job.slides.map((slide) => slide.id)))
       const [course, setCourse] = useState(job.course || job.defaultCourse || '')
       const [lecture, setLecture] = useState(job.lecture || job.defaultLecture || '')
+      const [showInstructions, setShowInstructions] = useState(false)
       const slidesRef = useRef(job.slides)
       slidesRef.current = job.slides
       const draftInitialized = useRef(false)
@@ -1415,13 +1496,32 @@ window.__ModuleLoader__.load({
                 h('div', null, h('h2', { className: 'crn-h2', id: 'crn-confirm-title' }, t('confirm.title')), h('p', { className: 'crn-muted' }, t('confirm.found'), ' ', h('span', { className: 'crn-confirm-count' }, job.slides.length), ' ', t('confirm.distinct'))),
                 h('button', { type: 'button', className: 'crn-link-btn', onClick: () => setSelected(allSelected ? new Set() : new Set(job.slides.map((slide) => slide.id))), disabled: Boolean(pending) }, allSelected ? t('confirm.clearAll') : t('confirm.selectAll')),
               ),
-              h('p', { className: 'crn-muted crn-confirm-help' }, t('confirm.hybridHelp')),
+              h(
+                'details',
+                { className: 'crn-confirm-rules' },
+                h('summary', { className: 'crn-confirm-rules-summary' }, t('confirm.rulesToggle')),
+                h('p', { className: 'crn-muted crn-confirm-help' }, t('confirm.hybridHelp')),
+              ),
               detectedParts.length ? h('p', { className: 'crn-detect-note' }, h(Icon, { name: 'info', size: 14 }), ' ', detectedParts.join('；'), '。') : null,
               h(
                 'div',
                 { className: 'crn-confirm-match' },
                 h(Icon, { name: 'book', size: 15 }),
-                matched ? h(React.Fragment, null, h('span', null, t('confirm.matchedProfile'), '：', h('strong', null, matched.course), ` · ${matched.visionPolicy === 'all' ? t('profiles.allTag') : matched.visionPolicy === 'text' ? t('profiles.textTag') : t('profiles.autoTag')}`), matched.instructions ? h('span', { style: { flexBasis: '100%', paddingLeft: 23 } }, matched.instructions) : null) : h('span', null, h('strong', null, t('confirm.noProfile')), ' · ', t('profiles.defaultDesc')),
+                matched
+                  ? h(
+                      React.Fragment,
+                      null,
+                      h('span', null, t('confirm.matchedProfile'), '：', h('strong', null, matched.course), ` · ${matched.visionPolicy === 'all' ? t('profiles.allTag') : matched.visionPolicy === 'text' ? t('profiles.textTag') : t('profiles.autoTag')}`),
+                      matched.instructions
+                        ? h(
+                            'span',
+                            { className: 'crn-confirm-instructions' },
+                            h('span', { className: showInstructions ? 'crn-confirm-instructions-text is-open' : 'crn-confirm-instructions-text' }, matched.instructions),
+                            h('button', { type: 'button', className: 'crn-link-btn', onClick: () => setShowInstructions((open) => !open) }, showInstructions ? t('common.collapse') : t('common.expand')),
+                          )
+                        : null,
+                    )
+                  : h('span', null, h('strong', null, t('confirm.noProfile')), ' · ', t('profiles.defaultDesc')),
                 h('button', { type: 'button', className: 'crn-link-btn', onClick: onManageProfiles }, t('confirm.manageProfiles')),
               ),
               !modelReady ? h('div', { className: 'crn-banner crn-banner-warn', style: { marginTop: 12, marginBottom: 0 } }, h(Icon, { name: 'alert', size: 17 }), t('confirm.modelUnavailable')) : null,
@@ -1431,14 +1531,15 @@ window.__ModuleLoader__.load({
                 h(
                   'div',
                   { className: 'crn-confirm-save' },
-                  `${t('confirm.keep')} `,
-                  h('strong', null, `${selected.size} / ${job.slides.length}`),
-                  ` ${t('confirm.slide')}`.trimEnd(),
-                  ` · ${t('confirm.draftSaved')}`,
-                  h('br'),
-                  `${t('confirm.target')}：`, h('code', null, targetText),
-                  ` · ${t('model.text')}：`, h('code', null, textReady ? state.models.text.model : t('model.unavailable')),
-                  ` · ${t('model.vision')}：`, h('code', null, needsVision ? (visionReady ? state.models.vision.model : t('model.unavailable')) : t('confirm.visionNotNeeded')),
+                  h(
+                    'div',
+                    { className: 'crn-confirm-save-line' },
+                    `${t('confirm.keep')} `,
+                    h('strong', null, `${selected.size} / ${job.slides.length}`),
+                    ` ${t('confirm.slide')}`.trimEnd(),
+                    ` · ${t('confirm.draftSaved')}`,
+                  ),
+                  h('div', { className: 'crn-confirm-save-line' }, `${t('confirm.target')}：`, h('code', null, targetText)),
                 ),
                 h(
                   'div',
@@ -1634,6 +1735,7 @@ window.__ModuleLoader__.load({
       const [pending, setPending] = useState('')
       const [banner, setBanner] = useState(null)
       const [profilesOpen, setProfilesOpen] = useState(false)
+      const [modelsOpen, setModelsOpen] = useState(true)
       const mounted = useRef(true)
       const selectedRef = useRef(null)
       const inFlight = useRef(false)
@@ -1642,6 +1744,7 @@ window.__ModuleLoader__.load({
       const chooseJob = useCallback((id) => {
         selectedRef.current = id
         setSelectedId(id)
+        setModelsOpen(!id)
         if (!id) setJob(null)
       }, [])
 
@@ -1749,6 +1852,7 @@ window.__ModuleLoader__.load({
         const result = await request('/jobs', { body: { videoPath, ...options } })
         selectedRef.current = result.job.id
         setSelectedId(result.job.id)
+        setModelsOpen(false)
         setJob(result.job)
         refresh()
       }), [act, refresh])
@@ -1845,30 +1949,51 @@ window.__ModuleLoader__.load({
           h('button', { type: 'button', className: 'crn-btn crn-btn-primary', onClick: () => { setBanner(null); refresh() } }, t('app.retry')),
         )
       } else {
+        const modelPanel = (compact) =>
+          h(ModelPanel, {
+            t,
+            state,
+            pending,
+            onSave: saveSettings,
+            compact,
+            open: modelsOpen,
+            onToggle: () => setModelsOpen((open) => !open),
+            profilesOpen,
+            onOpenProfiles: () => setProfilesOpen((open) => !open),
+          })
         content = h(
           React.Fragment,
           null,
-          h(OutputBar, { t, state, pending, onSave: saveSettings, profilesOpen, onOpenProfiles: () => setProfilesOpen((open) => !open) }),
           banner ? h(Banner, { kind: banner.kind, message: banner.message }) : null,
           profilesOpen ? h(ProfileManager, { t, state, pending, onSave: saveProfile, onDelete: deleteProfile, onCalibrate: calibrateMarkers, onClearMarkers: clearMarkers, onClose: () => setProfilesOpen(false) }) : null,
           state.ffmpegReady === false ? h(Banner, { kind: 'warn', message: '没有找到内置的 FFmpeg，无法提取画面。请重新安装插件及其依赖。' }) : null,
           selectedId
-            ? h(JobView, {
-                t,
-                job: job && job.id === selectedId ? job : null,
-                state,
-                pending,
-                onBack,
-                onGenerate: generate,
-                onCancel: cancel,
-                onReopen: reopen,
-                onRetryExtract: retryExtract,
-                onDelete: removeJob,
-                onSaveDraft: saveDraft,
-                onFlash: flash,
-                onManageProfiles: () => setProfilesOpen(true),
-              })
-            : h(ImportView, { t, state, pickDirectory, onStart: startJob, onSelectJob: chooseJob, pending, onSaveSettings: saveSettings }),
+            ? h(
+                React.Fragment,
+                null,
+                modelPanel(true),
+                h(JobView, {
+                  t,
+                  job: job && job.id === selectedId ? job : null,
+                  state,
+                  pending,
+                  onBack,
+                  onGenerate: generate,
+                  onCancel: cancel,
+                  onReopen: reopen,
+                  onRetryExtract: retryExtract,
+                  onDelete: removeJob,
+                  onSaveDraft: saveDraft,
+                  onFlash: flash,
+                  onManageProfiles: () => setProfilesOpen(true),
+                }),
+              )
+            : h(
+                'div',
+                { className: 'crn-home' },
+                h('div', { className: 'crn-home-main' }, h(ImportView, { t, state, pickDirectory, onStart: startJob, pending, onSaveSettings: saveSettings })),
+                h('aside', { className: 'crn-home-side' }, modelPanel(false), h(History, { t, jobs: state.jobs, onSelect: chooseJob })),
+              ),
         )
       }
       return h('div', { className: 'crn-root' }, h('style', null, CSS), h('div', { className: 'crn-shell' }, h(Header, { t, state }), content))
